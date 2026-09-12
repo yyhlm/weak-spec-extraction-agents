@@ -1,0 +1,20 @@
+[project]
+name = "paper-extract-agent"
+version = "0.1.0"
+description = "A paper extraction agent for plan/evo/extract/review structured chemistry workflows."
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai>=1.59.0",
+    "openai>=2.14.0",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+    "textgrad>=0.1.0",
+    "gepa==0.1.4",
+]
+
+[project.scripts]
+paper-extract-agent = "paper_extract_agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

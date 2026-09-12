@@ -1,0 +1,77 @@
+api:
+  api_type: "openai"
+  base_url: "https://api.openai.com/v1"
+  api_key_env: "OPENAI_API_KEY"
+  model: "YOUR_MODEL_NAME"
+  temperature: 0.0
+  max_tokens: 8192
+  request_timeout_sec: 600
+  use_responses_file_input: true
+  use_json_mode: false
+  use_env_proxy: false
+
+paper_extract_agent:
+  output_dir: "./output"
+  output_layout: "bucketed"
+  output_language: "english"
+  clean_output: false
+  reuse_optimized_assets: true
+  pdf_text_min_chars: 80
+  pdf_ocr_enabled: false
+  textgrad_context_max_chars: 0
+
+  intent_interpretation:
+    enabled: false
+    max_pdf_filenames: 0
+
+  plan_evo:
+    optimization_enabled: true
+    iterations: 6
+    schema_rounds: 4
+    schema_reference_mode: "round_robin"
+    reference_context_max_chars: 0
+    dynamic_judge_enabled: true
+    selection_rubric: "first"
+    downstream_schema_source: "best"
+    use_pdf_upload: true
+    batch_gradient_gating: "lower_half"
+    dynamic_judge_max_active_supplements: 3
+    dynamic_judge_ttl_steps: 3
+    dynamic_judge_max_new_per_step: 1
+    dynamic_judge_max_criterion_chars: 320
+    dynamic_judge_dedup_threshold: 0.55
+    reference_pdfs:
+      - "./pdf/schema_reference"
+    sample_pdfs:
+      - "./pdf/schema_update"
+    validation_pdfs:
+      - "./pdf/schema_selection"
+
+  extract_review:
+    optimization_enabled: true
+    iterations: 6
+    sample_section_count: 0
+    textgrad_artifact_mode: "full_section"
+    dynamic_judge_enabled: true
+    selection_rubric: "first"
+    dynamic_judge_max_active_supplements: 3
+    dynamic_judge_ttl_steps: 3
+    dynamic_judge_max_new_per_step: 1
+    dynamic_judge_max_criterion_chars: 320
+    dynamic_judge_dedup_threshold: 0.55
+    sample_pdfs:
+      - "./pdf/extraction_update"
+    validation_pdfs:
+      - "./pdf/extraction_selection"
+    target_input:
+      path: "./pdf/target"
+      pattern: "*.pdf"
+    review_max_retries: 2
+    max_workers: 1
+    section_max_workers: 1
+    use_pdf_upload: true
+    target_run_mode: "best"
+    batch_loss_enabled: true
+    batch_size: 0
+    batch_gradient_gating: "lower_half"
+
